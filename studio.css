@@ -137,3 +137,5 @@ summary{font-size:21px}
 @media(min-width:1051px) and (max-width:1220px){#computer span{font-size:14px;right:-5%;top:4%}}
 @media(max-width:800px){#computer:hover img{transform:translateX(-6%) translateY(-4px)}}
 @media(max-width:380px){#computer span{font-size:12px;top:-3%}}
+.detailsBtn{width:100%;text-align:left}.try{position:absolute;bottom:12px;right:12px;background:#231f1bea;color:white;border-radius:30px;font-weight:700;font-size:13px;padding:10px 15px;box-shadow:0 2px 6px #0001}
+.shot:hover .try{background:var(--orange);color:#19110a}

@@ -1,12 +1,12 @@
 const $=s=>document.querySelector(s)
 const projects=[
- ['norden','Norden','Сервис бронирования домов',1,'#b1c2cf','Выберите пейзаж, даты и количество гостей. Сравните дома, добавьте понравившиеся в избранное и посмотрите расчёт за весь период.'],
- ['pulse','Pulse Studio','CRM для студии',2,'#b5caba','Создайте тестовый заказ, поменяйте его статус и проверьте, как изменилась аналитика. Список заказов можно выгрузить в CSV.'],
- ['atelier08','Atelier 08','Интернет-магазин мебели',1,'#cbb299','Подберите мебель по категории и цене, сравните оттенки в карточке товара и соберите комплект в корзине.'],
- ['atlas','Atlas Assistant','Конструктор сценария записи',3,'#acc4df','Задайте свои услуги и время приёма. Пройдите запись в симуляторе чата и проверьте, какое подтверждение увидит клиент.'],
- ['forma','Forma Coffee','Онлайн-меню кофейни',1,'#c7c69d','Соберите заказ из напитков и выпечки, измените количество позиций и пройдите тестовое оформление.'],
- ['flow','Flow Lab','Обработка таблиц CSV',3,'#d7c6bd','Загрузите пример, выберите нужные столбцы и уберите дубликаты. Скачайте таблицу в CSV или JSON прямо в браузере.'],
- ['deploy','Deploy Console','Симулятор выпуска обновлений',2,'#858a87','Запустите тестовую сборку, следите за журналом событий и попробуйте откат версии. Настоящие серверы не затрагиваются.']
+ ['norden','Norden','Сервис бронирования домов',1,'#b1c2cf','Подберите дом по бюджету, добавьте завтрак и трансфер. Сохраните поездку в календарь.'],
+ ['pulse','Pulse Studio','CRM для студии',2,'#b5caba','Перетащите заказ в «Оплачен» и проверьте выручку в обзоре. Список заказов можно выгрузить в CSV.'],
+ ['atelier08','Atelier 08','Интернет-магазин мебели',1,'#cbb299','Задайте размеры комнаты, расставьте мебель на плане и добавьте весь комплект в корзину.'],
+ ['atlas','Atlas Assistant','Конструктор сценария записи',3,'#acc4df','Пройдите запись в чате. Проверьте, как меняется доступность времени, и отмените запись в расписании.'],
+ ['forma','Forma Coffee','Онлайн-меню кофейни',1,'#c7c69d','Соберите напиток, выберите время приготовления и скачайте чек. Повторите заказ в один клик.'],
+ ['flow','Flow Lab','Оптовые заказы и обработка CSV',3,'#d7c6bd','Соберите поставку на 20 000 ₽ и скачайте заказ в Excel. На вкладке обработки можно загрузить свой CSV и удалить дубликаты.'],
+ ['deploy','Deploy Console','Симулятор выпуска обновлений',2,'#858a87','Задайте нагрузку, подберите число реплик и попробуйте откат релиза. Все показатели моделируются в браузере.']
 ]
 const groups=['Все','Сайты','Приложения','Автоматизация']
 const services=[
@@ -40,17 +40,18 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)})
 function renderFilter(f){
  document.querySelectorAll('#filters button').forEach((el,i)=>el.setAttribute('aria-pressed',i===f))
  $('#grid').innerHTML=projects.filter(p=>!f||p[3]===f).map(([id,name,desc,,color])=>
- `<button class="card" data-id="${id}" aria-label="Подробнее о проекте ${name}"><span class="shot" style="--color:${color}"><img loading="lazy" src="assets/${id}.webp" alt=""></span><h3>${name}<b><svg class="up" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></b></h3><p>${desc}</p></button>`).join('')
+ `<article class="card" data-id="${id}"><a href="${['norden','atelier08'].includes(id)?id+'/':'lab.html?project='+id}" aria-label="Открыть демо ${name}" class="shot" style="--color:${color}"><img loading="lazy" src="assets/${id}.webp?v=5" alt=""><span class="try">Открыть демо →</span></a><button class="detailsBtn" aria-label="Подробнее о проекте ${name}"><h3>${name}<b><svg class="up" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></b></h3><p>${desc}</p></button></article>`).join('')
 }
 $('#filters').innerHTML=groups.map(s=>'<button>'+s+'</button>').join('')
 document.querySelectorAll('#filters button').forEach((el,i)=>el.onclick=()=>renderFilter(i))
 renderFilter(0)
 $('#grid').onclick=e=>{
+ if(!e.target.closest('.detailsBtn'))return
  const id=e.target.closest('.card')?.dataset.id
  if(!id)return
  const [,name,desc,,,info]=projects.find(p=>p[0]===id)
  const url=['norden','atelier08'].includes(id)?id+'/':'lab.html?project='+id
- show(`<h2 id="title">${name}</h2><small>${desc} · Демопроект</small><img src="assets/${id}.webp" alt="Интерфейс ${name}"><p>${info}</p><div class="row"><a class="btn hot" href="${url}">Открыть демо <svg class="up" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><button class="btn line" id="similar">Хочу похожий проект</button></div>`)
+ show(`<h2 id="title">${name}</h2><small>${desc} · Демопроект</small><img src="assets/${id}.webp?v=5" alt="Интерфейс ${name}"><p>${info}</p><div class="row"><a class="btn hot" href="${url}">Открыть демо <svg class="up" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><button class="btn line" id="similar">Хочу похожий проект</button></div>`)
  $('#similar').onclick=()=>brief(projects.find(p=>p[0]===id)[3],name)
 }
 $('#offers').innerHTML=services.map(([title,text],i)=>`<details><summary>${title}</summary><p>${text}</p><button class="link" data-talk="${i+1}">Обсудить задачу <svg class="up" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></details>`).join('')
