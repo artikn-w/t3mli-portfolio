@@ -58,11 +58,11 @@ document.querySelectorAll('[data-talk]').forEach(el=>el.onclick=()=>brief(Number
 let draft={kind:0,text:'',deadline:'',example:''}
 function brief(kind,example=''){
  if(kind)Object.assign(draft,{kind,example})
- show(`<h2 id="title">Обсудить проект</h2><p>Соберите короткое сообщение или напишите мне сразу на Kwork.</p>
+ show(`<h2 id="title">Обсудить проект</h2><p>Соберите короткое сообщение или напишите мне сразу в Telegram.</p>
  <form><label for="type">Что нужно сделать?</label><select id="type"><option>Хочу посоветоваться</option>${services.map(s=>'<option>'+s[0]+'</option>').join('')}</select>
  <label for="task">Опишите задачу</label><textarea rows="4" id="task" required maxlength="2000" placeholder="Например, хочу принимать заказы с телефона и получать их в Excel"></textarea>
  <label for="deadline">Желаемый срок, если есть</label><input id="deadline" maxlength="80" placeholder="В течение месяца">
- <small id="example"></small><div class="row"><button class="btn hot">Подготовить сообщение →</button><a class="link" href="https://kwork.ru/user/t3mli" target="_blank" rel="noopener">Kwork <svg class="up" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div></form>`)
+ <small id="example"></small><div class="row"><button class="btn hot">Подготовить сообщение →</button><a class="link" href="https://t.me/t3mlllis" target="_blank" rel="noopener">Telegram <svg class="up" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div></form>`)
  $('#type').selectedIndex=draft.kind
  $('#task').value=draft.text
  $('#deadline').value=draft.deadline
@@ -76,13 +76,14 @@ function brief(kind,example=''){
  $('form').onsubmit=e=>{
   e.preventDefault()
   const msg=['Артём, здравствуйте!',draft.kind?services[draft.kind-1][0]:'Хочу обсудить проект.',draft.example?'Понравился проект '+draft.example+'.':'',draft.text.trim(),draft.deadline.trim()?'Желаемый срок — '+draft.deadline.trim():'','Подскажите, сколько это будет стоить и когда сможете взяться?'].filter(Boolean).join('\n')
-  show(`<h2 id="title">Заявка готова</h2><p>Скопируйте текст и отправьте его мне в чате Kwork. Сайт сам ничего не отправляет.</p><textarea id="result" aria-label="Текст сообщения" rows="8" readonly></textarea><div class="row"><button id="copy" class="btn hot">Скопировать</button><a class="btn" href="https://kwork.ru/user/t3mli" target="_blank" rel="noopener">Открыть Kwork <svg class="up" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><button class="link" id="edit">Изменить</button></div><small role="status" id="state"></small>`)
+  show(`<h2 id="title">Заявка готова</h2><p>Откройте чат с @t3mlllis и проверьте текст перед отправкой. Если черновик не появился, скопируйте сообщение вручную.</p><textarea id="result" aria-label="Текст сообщения" rows="8" readonly></textarea><div class="row"><button id="copy" class="btn line">Скопировать</button><a id="sendTG" class="btn hot" href="https://t.me/t3mlllis" target="_blank" rel="noopener">Открыть Telegram <svg class="up" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><button class="link" id="edit">Изменить</button></div><small role="status" id="state"></small>`)
   $('#result').value=msg
+  $('#sendTG').href+='?text='+encodeURIComponent(msg)
   $('#edit').onclick=()=>brief()
   $('#copy').onclick=async()=>{
    const state=$('#state')
    $('#result').select()
-   try{await navigator.clipboard.writeText(msg);state.textContent='Скопировано. Вставьте текст в чат Kwork.'}catch{state.textContent='Текст выделен. Скопируйте его вручную.'}
+   try{await navigator.clipboard.writeText(msg);state.textContent='Скопировано. Вставьте текст в чат Telegram.'}catch{state.textContent='Текст выделен. Скопируйте его вручную.'}
   }
  }
 }
